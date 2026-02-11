@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.carta {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    max-width: 700px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: aparecer 2s ease-in-out;
+    overflow-y: auto;
+    max-height: 80vh;
+}
+
+h1 {
+    text-align: center;
+    color: #d63384;
+    margin-top: 0;
+}
+
+.poema {
+    white-space: pre-line;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #333;
+    margin-top: 20px;
+}
+
+.mensaje-click {
+    position: absolute;
+    bottom: 20px;
+    font-size: 14px;
+    color: white;
+    opacity: 0.8;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Corazones flotando */
+.corazon {
+    position: absolute;
+    color: rgba(255,255,255,0.6);
+    animation: flotar 10s linear infinite;
+}
+
+@keyframes flotar {
+    from { transform: translateY(100vh) scale(1); }
+    to { transform: translateY(-10vh) scale(1.5); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+    <h1>Para Ti 💕</h1>
+
+    <div class="poema">
+No sé si tú te das cuenta, 
+pero cuando sonríes 
+parece que el mundo baja la voz 
+para escucharte. 
+
+Hay algo en ti que no necesita explicación. 
+No es solo tu mirada, 
+ni la forma en que inclinas la cabeza al reír, 
+es esa calma que llevas dentro 
+como si tu corazón supiera 
+exactamente quién eres. 
+
+Tienes una luz suave, 
+de esas que no deslumbran, 
+pero que iluminan todo lo que tocan. 
+Y cuando estás ahí, presente, 
+no ocupas espacio — 
+lo llenas. 
+
+Me gusta cómo pareces tan sencilla 
+y, sin embargo, 
+es imposible no mirarte dos veces. 
+
+Hay fuerza en tu dulzura, 
+seguridad en tu ternura, 
+y una belleza que no depende 
+de nada externo. 
+
+Ojalá pudieras verte 
+como te ve el mundo cuando sonríes: 
+auténtica, 
+cálida, 
+profundamente hermosa 
+por dentro y por fuera. 
+
+Y si alguna vez dudas de ti, 
+recuerda esto: 
+no brillas porque alguien te mire, 
+brillas porque simplemente 
+eres luz.
+    </div>
+</div>
+
+<div class="mensaje-click">Haz clic en cualquier parte para escuchar lo que siento por ti 💗</div>
+
+<!-- Música -->
+<audio id="musica" loop>
+    <source src="117. In Love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const audio = document.getElementById("musica");
+
+// Reproducir música al primer clic
+document.body.addEventListener("click", function iniciarMusica() {
+    audio.play();
+    document.querySelector(".mensaje-click").style.display = "none";
+    document.body.removeEventListener("click", iniciarMusica);
+});
+
+// Crear corazones flotando
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = Math.random() * 20 + 10 + "px";
+    corazon.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 10000);
+}
+
+setInterval(crearCorazon, 500);
+</script>
+
+</body>
+</html>
